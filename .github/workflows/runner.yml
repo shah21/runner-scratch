@@ -16,10 +16,10 @@ jobs:
   runner:
     # `continue` starts the next round with the workflow's own token, whose actor is the Actions bot.
     if: github.event_name == 'schedule' || github.actor == github.repository_owner || github.actor == 'github-actions[bot]'
-    uses: shah21/agent-harness/.github/workflows/run-shared.yml@feat/shared-runner
+    uses: shah21/agent-morning/.github/workflows/run-shared.yml@v0.1.0
     with:
-      harness_repo: shah21/agent-harness
-      harness_ref: feat/shared-runner
+      harness_repo: shah21/agent-morning
+      harness_ref: v0.1.0
       caller_workflow: runner.yml
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
